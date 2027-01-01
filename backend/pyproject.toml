@@ -1,0 +1,43 @@
+[project]
+name = "smartskuli-backend"
+version = "0.1.0"
+description = "SmartSkuli Multi-School SaaS Backend API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "sqlalchemy[asyncio]>=2.0.38",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.1",
+    "pydantic-settings>=2.7.1",
+    "email-validator>=2.2.0",
+    "pyjwt>=2.10.1",
+    "pwdlib[argon2]>=0.2.1",
+    "cryptography>=44.0.0",
+    "redis>=5.2.1",
+    "arq>=0.26.3",
+    "httpx>=0.28.1",
+    "openpyxl>=3.1.5",
+    "python-multipart>=0.0.37",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.25.3",
+    "aiosqlite>=0.21.0",
+    "ruff>=0.9.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,1 @@
+"""SmartSkuli Backend Application Package."""
